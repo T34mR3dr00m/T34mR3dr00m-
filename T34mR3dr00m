@@ -1,0 +1,96 @@
+-- CONFIGURACIÓN
+local messages = {"T34mR3dr00m is fire", "https://discord.gg/bCSrh3hd"} -- Mensajes en pantalla
+local musicId = "rbxassetid://7266001792" -- Música opcional
+local skyboxId = "rbxassetid://103859191443110" -- Tu skybox/skin
+
+-- LIMPIAR LIGHTING
+game.Lighting:ClearAllChildren()
+
+-- Música
+local sound = Instance.new("Sound", workspace)
+sound.SoundId = musicId
+sound.Volume = 5
+sound.Looped = true
+sound:Play()
+
+-- Skybox con tu skin
+local sky = Instance.new("Sky")
+sky.SkyboxUp = skyboxId
+sky.SkyboxBk = skyboxId
+sky.SkyboxRt = skyboxId
+sky.SkyboxLf = skyboxId
+sky.SkyboxFt = skyboxId
+sky.SkyboxDn = skyboxId
+sky.Parent = game.Lighting
+
+-- Spam de plataformas con Billboard
+spawn(function()
+    while true do
+        local part = Instance.new("Part")
+        part.Size = Vector3.new(10,1,10)
+        part.Anchored = true
+        part.Material = Enum.Material.Neon
+        part.Position = Vector3.new(
+            math.random(-200,200),
+            math.random(5,100),
+            math.random(-200,200)
+        )
+        part.BrickColor = BrickColor.Random()
+        part.Parent = workspace
+
+        -- Billboard con mensaje en cada plataforma
+        local billboard = Instance.new("BillboardGui")
+        billboard.Size = UDim2.new(0,200,0,50)
+        billboard.StudsOffset = Vector3.new(0,2,0)
+        billboard.AlwaysOnTop = true
+        billboard.Adornee = part
+        billboard.Parent = part
+
+        local text = Instance.new("TextLabel")
+        text.Size = UDim2.new(1,0,1,0)
+        text.BackgroundTransparency = 1
+        text.Text = messages[1]
+        text.TextColor3 = Color3.fromRGB(255,0,0)
+        text.TextScaled = true
+        text.Font = Enum.Font.GothamBold
+        text.Parent = billboard
+
+        task.wait(0.01)
+    end
+end)
+
+-- Mensajes por toda la pantalla (GUI)
+spawn(function()
+    while true do
+        local screenGui = Instance.new("ScreenGui", game.Players.LocalPlayer:WaitForChild("PlayerGui"))
+        local textLabel = Instance.new("TextLabel")
+        textLabel.Size = UDim2.new(0,300,0,50)
+        textLabel.Position = UDim2.new(math.random(),0,math.random(),0)
+        textLabel.BackgroundTransparency = 1
+        textLabel.Text = messages[1]
+        textLabel.TextColor3 = Color3.fromRGB(255,0,0)
+        textLabel.TextScaled = true
+        textLabel.Font = Enum.Font.GothamBlack
+        textLabel.Parent = screenGui
+
+        task.wait(0.5)
+        textLabel:Destroy()
+    end
+end)
+
+-- Cámara ultra mega loca
+spawn(function()
+    local cam = workspace.CurrentCamera
+    while true do
+        cam.CFrame = CFrame.new(
+            math.random(-200,200),
+            math.random(5,100),
+            math.random(-200,200)
+        ) * CFrame.Angles(
+            math.rad(math.random(-180,180)),
+            math.rad(math.random(-180,180)),
+            math.rad(math.random(-180,180))
+        )
+        task.wait(0.05)
+    end
+end)
